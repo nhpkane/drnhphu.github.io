@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Nguyen Hoang Phu — Behavioral Economist · Professor · Consultant</title>
+  <meta name="description" content="Dr. Phu Nguyen — Researcher in Behavioral Economics, Decision-Making, and Sustainable Business. Professor at IU–VNU-HCM. Available for consulting and collaboration." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── HOME HERO ── */
+    .hero {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      min-height: 540px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-left {
+      padding: 72px 56px;
+      display: flex; flex-direction: column; justify-content: center;
+      border-right: 1px solid var(--rule);
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 28px;
+    }
+    .hero-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 60px; font-weight: 600; line-height: 1.0;
+      letter-spacing: -0.015em; color: var(--ink); margin-bottom: 10px;
+    }
+    .hero h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+    .hero-role {
+      font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink3); margin-bottom: 28px; font-weight: 400;
+      border-left: 2px solid var(--accent); padding-left: 12px;
+    }
+    .hero-desc {
+      font-size: 15px; line-height: 1.8; color: var(--ink2);
+      max-width: 460px; margin-bottom: 36px; font-weight: 300;
+    }
+    .hero-desc strong { font-weight: 500; color: var(--ink); }
+    .hero-btns { display: flex; gap: 12px; margin-bottom: 36px; }
+    .hero-trust { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .trust-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--ink3);
+    }
+    .check-icon {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--accent-light);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .trust-sep { width: 1px; height: 14px; background: var(--rule); }
+
+    /* hero right */
+    .hero-right {
+      background: var(--cream);
+      padding: 36px 32px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .profile-card {
+      background: var(--white); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden;
+    }
+    .profile-header {
+      background: var(--ink); padding: 28px 24px 24px; position: relative;
+    }
+    .profile-avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 26px;
+      color: rgba(255,255,255,0.7); font-weight: 500; margin-bottom: 14px;
+    }
+    .profile-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px; font-weight: 600; color: var(--white); line-height: 1.1;
+    }
+    .profile-sub { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; letter-spacing: 0.04em; }
+    .profile-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+    .stat-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mini-stat { background: var(--cream); border-radius: 6px; padding: 12px 14px; }
+    .mini-stat-n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 600; color: var(--ink); line-height: 1;
+    }
+    .mini-stat-l { font-size: 10px; color: var(--ink3); letter-spacing: 0.07em; text-transform: uppercase; margin-top: 2px; }
+    .affil-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* stats strip */
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--rule);
+    }
+    .stat-item {
+      padding: 28px 32px; border-right: 1px solid var(--rule);
+      background: var(--white);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px; font-weight: 500; line-height: 1; color: var(--ink);
+    }
+    .stat-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-top: 4px; }
+
+    /* services grid */
+    .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+    .svc-card { background: var(--white); padding: 30px 26px; position: relative; }
+    .svc-accent { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--ink); }
+    .svc-accent.blue { background: var(--accent); }
+    .svc-accent.gold { background: var(--gold); }
+    .svc-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 400; color: var(--rule); line-height: 1; margin-bottom: 12px; }
+    .svc-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+    .svc-desc { font-size: 12px; line-height: 1.7; color: var(--ink3); margin-bottom: 16px; font-weight: 300; }
+    .svc-link { font-size: 11px; font-weight: 500; color: var(--accent); }
+
+    /* research dark */
+    .research-dark {
+      background: var(--ink);
+      display: grid; grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .research-dark-left {
+      padding: 72px 56px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .rd-eyebrow { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(100,140,255,0.8); margin-bottom: 16px; }
+    .rd-title { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 500; line-height: 1.1; color: var(--white); margin-bottom: 16px; }
+    .rd-title em { font-style: italic; color: rgba(100,140,255,0.9); font-weight: 400; }
+    .rd-desc { font-size: 14px; line-height: 1.75; color: rgba(255,255,255,0.45); margin-bottom: 32px; font-weight: 300; }
+    .scholar-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 22px; border: 1px solid rgba(255,255,255,0.12); border-radius: 3px;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--white); background: rgba(255,255,255,0.04); width: fit-content;
+    }
+    .research-dark-right { padding: 56px 56px 56px 48px; }
+    .pub-row-dark {
+      display: grid; grid-template-columns: 52px 1fr auto;
+      gap: 16px; align-items: start;
+      padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .pub-row-dark:last-child { border-bottom: none; }
+    .pub-yr-dark { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; color: rgba(255,255,255,0.12); line-height: 1; padding-top: 2px; }
+    .pub-title-dark { font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.82); margin-bottom: 4px; line-height: 1.45; }
+    .pub-journal-dark { font-size: 11px; color: rgba(255,255,255,0.3); }
+
+    /* lower two-col */
+    .lower { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
+    .lower-col { padding: 56px; background: var(--white); }
+    .lower-col:first-child { border-right: 1px solid var(--rule); }
+    .lower-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 500; color: var(--ink); margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+    .course-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 13px; }
+    .course-row:last-child { border-bottom: none; }
+    .course-tag { font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+    .award-item { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+    .award-item:last-child { border-bottom: none; }
+    .award-yr { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--gold); line-height: 1.2; flex-shrink: 0; min-width: 36px; }
+    .award-text { font-size: 13px; color: var(--ink2); line-height: 1.5; font-weight: 300; }
+
+    /* CTA contact */
+    .contact-cta {
+      padding: 72px 56px; background: var(--cream);
+      border-top: 1px solid var(--rule);
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 48px; align-items: center;
+    }
+    .contact-cta h2 { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 500; color: var(--ink); line-height: 1.1; margin-bottom: 10px; }
+    .contact-cta h2 em { font-style: italic; color: var(--accent); font-weight: 400; }
+    .contact-cta p { font-size: 14px; color: var(--ink3); max-width: 400px; line-height: 1.65; font-weight: 300; }
+    .contact-chips { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .chip { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink3); padding: 6px 12px; background: var(--white); border: 1px solid var(--rule); border-radius: 20px; }
+    .cta-action-col { display: flex; flex-direction: column; gap: 10px; }
+    .btn-ink { padding: 15px 30px; background: var(--ink); color: var(--white); border-radius: 3px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
+    .btn-ink-ghost { padding: 15px 30px; border: 1px solid var(--rule); color: var(--ink); background: var(--white); border-radius: 3px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">Dr. Phu <span>Nguyen</span></a>
+  <ul class="nav-links">
+    <li><a href="research.html">Research</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="resume.html">Resume</a></li>
+    <li><a href="blog.html">Blog &amp; Media</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="resume.html" class="btn-outline">Download CV</a>
+    <a href="contact.html" class="btn-accent">Book a Consultation</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Open for Consulting &amp; Collaboration — 2026</div>
+    <h1>Where <em>Behavioral</em><br>Science meets<br>Strategy</h1>
+    <div class="hero-role">Ph.D. Industrial Management · MBA Program Chair · Ho Chi Minh City</div>
+    <p class="hero-desc">
+      I'm <strong>Dr. Phu Nguyen</strong> — behavioral data consultant, professor, and ESG advisor specializing in
+      <strong>Behavioral Economics</strong>, <strong>Decision-Making</strong>, and <strong>Sustainable Business</strong>.
+      I help organizations apply evidence-based insights to make smarter, human-centered decisions.
+    </p>
+    <div class="hero-btns">
+      <a href="services.html" class="btn-accent">Work with me →</a>
+      <a href="research.html" class="btn-outline">View Research</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <div class="check-icon">
+          <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#1F5CFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        30+ International Publications
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <div class="check-icon">
+          <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#1F5CFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        15+ Years Teaching
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <div class="check-icon">
+          <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#1F5CFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        10+ Years Consulting
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="profile-avatar">P</div>
+        <div class="profile-name">Nguyen Hoang Phu</div>
+        <div class="profile-sub">Ph.D · MBA Chair · Behavioral Data Consultant</div>
+      </div>
+      <div class="profile-body">
+        <div class="stat-2col">
+          <div class="mini-stat"><div class="mini-stat-n">30+</div><div class="mini-stat-l">Publications</div></div>
+          <div class="mini-stat"><div class="mini-stat-n">15+</div><div class="mini-stat-l">Yrs Teaching</div></div>
+          <div class="mini-stat"><div class="mini-stat-n">4</div><div class="mini-stat-l">Universities</div></div>
+          <div class="mini-stat"><div class="mini-stat-n">2025</div><div class="mini-stat-l">ESG Certified</div></div>
+        </div>
+        <div class="affil-row">
+          <span class="badge badge-blue">IU – VNU-HCM</span>
+          <span class="badge badge-orange">IEEE Author</span>
+          <span class="badge badge-green">ESG Professional</span>
+          <span class="badge badge-gray">UWE Bristol</span>
+          <span class="badge badge-gray">Swinburne</span>
+        </div>
+      </div>
+    </div>
+    <div class="avail-pill">
+      <div class="avail-dot"></div>
+      <div class="avail-text"><strong>Available for new projects</strong> — consulting, research &amp; speaking</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item"><div class="stat-num">30+</div><div class="stat-label">Publications (SCI/SCIE/Scopus)</div></div>
+  <div class="stat-item"><div class="stat-num">15+</div><div class="stat-label">Years of Teaching Excellence</div></div>
+  <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">International University Affiliations</div></div>
+  <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Years Business Consulting</div></div>
+</div>
+
+<!-- JOURNAL PROOF STRIP -->
+<div class="proof-strip">
+  <div class="proof-label">Published in</div>
+  <div class="proof-line"></div>
+  <div class="proof-logos">
+    <span class="jbadge">IEEE Transactions on Engineering Management</span>
+    <span class="jbadge">IEEE Access</span>
+    <span class="jbadge">Mathematics · MDPI</span>
+    <span class="jbadge">Systems · MDPI</span>
+    <span class="jbadge">Cogent Business &amp; Management</span>
+    <span class="jbadge">Sage Open</span>
+    <span class="jbadge">Innovative Marketing</span>
+  </div>
+</div>
+
+<!-- SERVICES SECTION -->
+<section class="section section-cream">
+  <div class="section-header">
+    <div>
+      <div class="section-label">What I offer</div>
+      <div class="section-title">How I can help your <em>organization</em></div>
+    </div>
+    <a href="services.html" class="see-all">All services →</a>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card">
+      <div class="svc-accent"></div>
+      <div class="svc-num">01</div>
+      <div class="svc-title">Behavioral Data Consulting</div>
+      <div class="svc-desc">Apply behavioral economics and data analytics to improve decision-making, HR processes, consumer strategy, and organizational performance. Proven work with Acecook Vietnam.</div>
+      <a href="services.html" class="svc-link">Learn more →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-accent blue"></div>
+      <div class="svc-num">02</div>
+      <div class="svc-title">Research &amp; Quantitative Analytics</div>
+      <div class="svc-desc">Custom quantitative studies using PLS-SEM, DEA, fsQCA, A/B Testing, and MCDM modeling for business performance evaluation and strategic decision support.</div>
+      <a href="services.html" class="svc-link">Learn more →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-accent gold"></div>
+      <div class="svc-num">03</div>
+      <div class="svc-title">ESG &amp; Sustainability Strategy</div>
+      <div class="svc-desc">Certified ESG Professional (2025). Evidence-based frameworks for sustainable transformation, ESG assessment, reporting, and VietESG community engagement.</div>
+      <a href="services.html" class="svc-link">Learn more →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-accent"></div>
+      <div class="svc-num">04</div>
+      <div class="svc-title">Executive Training &amp; Workshops</div>
+      <div class="svc-desc">Corporate programs in Behavioral Finance, AI in Business, Entrepreneurship, and Decision Science. Designed for executive teams and MBA cohorts.</div>
+      <a href="services.html" class="svc-link">Learn more →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-accent blue"></div>
+      <div class="svc-num">05</div>
+      <div class="svc-title">AI in HR &amp; Decision Frameworks</div>
+      <div class="svc-desc">Principal Investigator on AI-HR Decision Making projects. Develop evaluation metrics for algorithmic systems focusing on fairness, efficiency, and behavioral impact.</div>
+      <a href="services.html" class="svc-link">Learn more →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-accent gold"></div>
+      <div class="svc-num">06</div>
+      <div class="svc-title">Speaking &amp; Expert Commentary</div>
+      <div class="svc-desc">Keynotes and media commentary on behavioral economics, AI adoption, ESG, and sustainable development for corporate events and academic conferences.</div>
+      <a href="services.html" class="svc-link">Learn more →</a>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH DARK SECTION -->
+<section class="research-dark">
+  <div class="research-dark-left">
+    <div class="rd-eyebrow">Academic Track Record</div>
+    <div class="rd-title">Research that drives<br><em>real-world impact</em></div>
+    <p class="rd-desc">My work spans IEEE, SCIE-indexed, and Scopus journals in operations research, sustainability, behavioral science, and management — bridging academic rigor with practical application for over a decade. Outstanding Researcher Award, VNU-HCM (2022 &amp; 2025).</p>
+    <a href="https://scholar.google.com/citations?user=ki3vczkAAAAJ" target="_blank" class="scholar-btn">View Google Scholar Profile →</a>
+  </div>
+  <div class="research-dark-right">
+    <div class="pub-row-dark">
+      <div class="pub-yr-dark">25</div>
+      <div>
+        <div class="pub-title-dark">Analyzing the Adoption of Green Taxi Services: A Multi-Stakeholder Perspective</div>
+        <div class="pub-journal-dark">Economics Innovative and Economics Research Journal · June 2025</div>
+      </div>
+      <span class="badge-scopus">Scopus</span>
+    </div>
+    <div class="pub-row-dark">
+      <div class="pub-yr-dark">25</div>
+      <div>
+        <div class="pub-title-dark">Integrating Multiple-Criteria Decision Making Models to Evaluate Eco-efficiency of Industrial Parks</div>
+        <div class="pub-journal-dark">Sage Open · June 2025</div>
+      </div>
+      <span class="badge-scie">SCIE</span>
+    </div>
+    <div class="pub-row-dark">
+      <div class="pub-yr-dark">24</div>
+      <div>
+        <div class="pub-title-dark">Malmquist &amp; Epsilon-Based DEA for Pharmaceutical Performance Efficiency</div>
+        <div class="pub-journal-dark">Int. J. Management &amp; Decision Making · March 2024</div>
+      </div>
+      <span class="badge-scopus">Scopus</span>
+    </div>
+    <div class="pub-row-dark">
+      <div class="pub-yr-dark">21</div>
+      <div>
+        <div class="pub-title-dark">Two-Stage DEA and AHP for Optimal Wind Power Plant Selection</div>
+        <div class="pub-journal-dark">IEEE Transactions on Engineering Management</div>
+      </div>
+      <span class="badge-ieee">IEEE</span>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING + AWARDS -->
+<div class="lower">
+  <div class="lower-col">
+    <div class="lower-title">Teaching</div>
+    <div class="course-row"><span>Behavioral Economics &amp; Finance</span><span class="course-tag">UG · MBA · IU</span></div>
+    <div class="course-row"><span>AI in Business</span><span class="course-tag">UG · MBA · IU</span></div>
+    <div class="course-row"><span>Sustainable Business</span><span class="course-tag">UWE Bristol</span></div>
+    <div class="course-row"><span>Business for Sustainability &amp; Social Impact</span><span class="course-tag">Swinburne</span></div>
+    <div class="course-row"><span>Research Methodology</span><span class="course-tag">UG · MBA</span></div>
+    <div class="course-row"><span>Statistics for Business</span><span class="course-tag">UG</span></div>
+    <div class="course-row"><span>Entrepreneurship &amp; Small Business</span><span class="course-tag">UG</span></div>
+    <div class="course-row"><span>Industrial Organization</span><span class="course-tag">Soochow Univ.</span></div>
+  </div>
+  <div class="lower-col">
+    <div class="lower-title">Recognition</div>
+    <div class="award-item"><div class="award-yr">2025</div><div class="award-text">Outstanding Researcher with Outstanding Publications — VNU-HCM; ESG Professional Certificate</div></div>
+    <div class="award-item"><div class="award-yr">2023</div><div class="award-text">Outstanding PhD Graduation Award — NKUST Taiwan</div></div>
+    <div class="award-item"><div class="award-yr">2022</div><div class="award-text">Outstanding Researcher Award — VNU-HCM</div></div>
+    <div class="award-item"><div class="award-yr">2021</div><div class="award-text">Full Scholarship for Ph.D. — NKUST Taiwan</div></div>
+    <div class="award-item"><div class="award-yr">2020</div><div class="award-text">Outstanding Young Lecturer — VNU-HCM</div></div>
+    <div class="award-item"><div class="award-yr">2019</div><div class="award-text">Outstanding Young Lecturer — VNU-HCM; Master Teacher Training — Arizona State University</div></div>
+    <div class="award-item"><div class="award-yr">2013</div><div class="award-text">Graduated with Distinction, Top 3 — BA Finance &amp; Accounting, IU-VNU</div></div>
+  </div>
+</div>
+
+<!-- CTA CONTACT -->
+<section class="contact-cta">
+  <div>
+    <h2>Let's work<br><em>together</em></h2>
+    <p>Whether you need a behavioral consultant, a research partner, an ESG advisor, or an expert speaker — I'm available for new engagements across Southeast Asia and internationally.</p>
+    <div class="contact-chips">
+      <div class="chip">✉ nhphu@hcmiu.edu.vn</div>
+      <div class="chip">📞 (+84) 834 20 01 91</div>
+      <div class="chip">📍 Ho Chi Minh City, Vietnam</div>
+    </div>
+  </div>
+  <div class="cta-action-col">
+    <a href="contact.html" class="btn-ink">Book a Consultation →</a>
+    <a href="resume.html" class="btn-ink-ghost">Download CV</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-copy">© 2026 Dr. Nguyen Hoang Phu · Ho Chi Minh City, Vietnam</div>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/nhoangphu/" target="_blank">LinkedIn</a>
+    <a href="https://scholar.google.com/citations?user=ki3vczkAAAAJ" target="_blank">Google Scholar</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
